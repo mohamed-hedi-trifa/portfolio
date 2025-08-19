@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Project Details - Mohamed Hedi Trifa</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            background: #2563eb;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .project-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        /* Main Content */
+        main {
+            padding: 4rem 0;
+        }
+
+        .project-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .project-details {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .project-sidebar {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tech-tag {
+            background: #2563eb;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .project-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .project-image {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .image-caption {
+            padding: 1rem;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .project-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2563eb;
+            display: block;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .btn-secondary:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .project-content {
+                grid-template-columns: 1fr;
+            }
+
+            .project-header h1 {
+                font-size: 2rem;
+            }
+
+            .project-meta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .back-btn {
+                position: static;
+                margin-bottom: 1rem;
+                display: inline-block;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+    </head>
+    <body>
+        <header>
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Portfolio
+            </a>
+            <div class="container">
+                <div class="project-header">
+                    <h1 id="projectTitle">Project Title</h1>
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span id="projectDate">2024</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-user"></i>
+                            <span>Mohamed Hedi Trifa</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="projectDuration">3 months</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="container">
+                <div class="project-content">
+                    <div class="project-details">
+                        <h2 class="section-title">Project Overview</h2>
+                        <p id="projectOverview">Detailed project description
+                            will be loaded here...</p>
+
+                        <h3 class="section-title">Key Features</h3>
+                        <ul class="feature-list" id="projectFeatures">
+                            <!-- Features will be loaded dynamically -->
+                        </ul>
+
+                        <h3 class="section-title">Technical Implementation</h3>
+                        <p id="technicalDetails">Technical implementation
+                            details will be loaded here...</p>
+
+                        <h3 class="section-title">Challenges & Solutions</h3>
+                        <p id="challengesSolutions">Challenges and solutions
+                            will be loaded here...</p>
+                    </div>
+
+                    <div class="project-sidebar">
+                        <h3 class="section-title">Technology Stack</h3>
+                        <div class="tech-stack" id="techStack">
+                            <!-- Tech stack will be loaded dynamically -->
+                        </div>
+
+                        <h3 class="section-title">Project Stats</h3>
+                        <div class="project-stats">
+                            <div class="stat-item">
+                                <span class="stat-number"
+                                    id="codeLines">5K+</span>
+                                <div class="stat-label">Lines of Code</div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number"
+                                    id="developmentTime">3</span>
+                                <div class="stat-label">Months</div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="teamSize">1</span>
+                                <div class="stat-label">Developer</div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number"
+                                    id="clientRating">5.0</span>
+                                <div class="stat-label">Client Rating</div>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <a href="#" class="btn btn-primary" style="display: none;"  target="_blank" 
+                                id="consultWebsite">
+                                <i class="fas fa-external-link-alt"></i> Consult
+                                Website
+                            </a>
+                            <a href="#" class="btn btn-primary" id="liveDemo"  style="display: none;"  target="_blank" >
+                                <i class="fas fa-external-link-alt"></i> Live
+                                Demo
+                            </a>
+                            <a href="mailto:mohamedtrifa99@gmail.com"
+                                class="btn btn-secondary">
+                                <i class="fas fa-envelope"></i> Hire Me
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-images" id="projectImages"></div>
+            </div>
+        </main>
+
+        <script>
+    // Project data
+    const projects = {
+        1: {
+            title: "Stock Management Mobile App",
+            date: "2024",
+            duration: "4 months",
+            overview: "A comprehensive mobile application designed for efficient inventory management with real-time tracking capabilities. The app provides businesses with powerful tools to monitor stock levels, track product movements, and generate detailed analytics reports. Built with React Native for cross-platform compatibility and Laravel backend for robust API services.",
+            features: [
+                "Real-time inventory tracking and updates",
+                "Barcode scanning for quick product identification",
+                "Multi-location warehouse management",
+                "Automated low-stock alerts and notifications",
+                "Comprehensive reporting and analytics dashboard",
+                "User role management and permissions",
+                "Offline mode with data synchronization",
+                "Integration with popular accounting software"
+            ],
+            techStack: ["React Native", "Laravel", "MySQL", "Redis", "JWT Authentication", "REST API"],
+            technicalDetails: "The application follows a microservices architecture with React Native handling the mobile frontend and Laravel powering the backend API. Real-time updates are achieved through WebSocket connections, while Redis is used for caching frequently accessed data. The app implements JWT authentication for secure user sessions and includes comprehensive error handling and logging mechanisms.",
+            challenges: "One of the main challenges was implementing offline functionality while maintaining data consistency. This was solved by implementing a robust synchronization mechanism that queues offline actions and syncs them when connectivity is restored. Another challenge was optimizing barcode scanning performance across different device cameras, which was addressed by implementing adaptive scanning algorithms.",
+            codeLines: "8K+",
+            developmentTime: "4",
+            teamSize: "1",
+            clientRating: "5.0"
+        },
+        2: {
+            title: "AKDdcl Association Web App",
+            date: "2024",
+            duration: "3 months",
+            overview: "A modern web application built for association management, featuring member portals, event management, and administrative tools. The platform streamlines association operations by providing digital solutions for member registration, event planning, communication, and financial management.",
+            features: [
+                "Member registration and profile management",
+                "Event creation and management system",
+                "Online payment integration for memberships",
+                "Communication tools and newsletters",
+                "Document sharing and resource library",
+                "Administrative dashboard with analytics",
+                "Mobile-responsive design",
+                "Multi-language support"
+            ],
+            techStack: ["React", "Laravel", "Tailwind CSS", "MySQL", "Stripe API", "Email Services"],
+            technicalDetails: "Built using React for the frontend with Tailwind CSS for styling, ensuring a modern and responsive user interface. The Laravel backend provides RESTful APIs for all operations, with MySQL as the primary database. Stripe integration handles secure payment processing for membership fees and event registrations.",
+            challenges: "The main challenge was creating a flexible event management system that could handle various event types and registration processes. This was solved by implementing a modular event system with customizable registration forms and payment options. Another challenge was ensuring the platform could scale to handle multiple associations with different requirements.",
+            codeLines: "6K+",
+            developmentTime: "3",
+            teamSize: "1",
+            clientRating: "4.9"
+        },
+        3: {
+            "title": "SOFONN Maritime Solutions",
+            "date": "2023",
+            "duration": "Ongoing",
+            "overview": "SOFONN is a digital maritime platform designed to enhance fleet operations, ensure compliance, improve crew management, and promote sustainable practices. It leverages AI and data-driven insights to optimize vessel performance, automate reporting, and support decarbonization initiatives across the maritime industry.",
+            "features": [
+                "Real-time global fleet tracking and monitoring",
+                "Crew management, certifications, and scheduling",
+                "Automated compliance reporting with ISM Code, MARPOL, etc.",
+                "Digital log management with audit trails",
+                "Predictive maintenance and performance analytics",
+                "Fuel consumption and emission analysis",
+                "Route planning and optimization with weather integration",
+                "AI-driven risk mitigation and cost reduction strategies"
+            ],
+            "techStack": ["Laravel", "Bootstrap", "Maps API"],
+            "technicalDetails": "The solution combines AI-powered analytics, cloud-based infrastructure, and automated compliance systems to deliver real-time insights and operational efficiency. It integrates performance monitoring, predictive maintenance, and sustainability metrics into a unified digital environment tailored for maritime operations.",
+            "challenges": "Key challenges included ensuring real-time data synchronization across international waters, maintaining system reliability in low-connectivity maritime environments, and adapting to evolving global compliance regulations. These were addressed through intelligent data validation, offline-first design strategies, and continuous regulatory updates.",
+            "codeLines": "500K+",
+            "developmentTime": "9",
+            "teamSize": "5",
+            "clientRating": "5.0",
+            "projectImages": [
+
+            ],
+            "urlWebsite": "https://sofonn.com",
+            
+        },
+        4: {
+            title: "Quran Association Finance App",
+            date: "2024",
+            duration: "2 months",
+            overview: "A specialized financial management system designed for religious organizations, featuring donation tracking, expense management, and comprehensive reporting capabilities. The application includes Islamic calendar integration and supports multiple languages for diverse communities.",
+            features: [
+                "Donation tracking and receipt generation",
+                "Expense categorization and management",
+                "Islamic calendar integration",
+                "Zakat calculation tools",
+                "Financial reporting and analytics",
+                "Multi-currency support",
+                "Donor management system",
+                "Automated financial statements"
+            ],
+            techStack: ["Spring Boot", "Angular", "PostgreSQL", "JWT", "Jasper Reports", "Islamic Calendar API"],
+            technicalDetails: "Developed using Spring Boot for the backend with Angular providing a dynamic frontend experience. PostgreSQL serves as the database with optimized queries for financial data processing. The system implements Islamic financial principles and includes specialized calculations for religious obligations like Zakat.",
+            challenges: "The main challenge was implementing Islamic financial principles while maintaining standard accounting practices. This required extensive research and consultation with religious scholars to ensure compliance. Another challenge was creating a user-friendly interface for users with varying levels of technical expertise.",
+            codeLines: "7K+",
+            developmentTime: "4",
+            teamSize: "1",
+            clientRating: "5.0"
+        },
+        5: {
+            title: "Product Landing Page",
+            date: "2024",
+            duration: "2 months",
+            overview: "A high-converting landing page optimized for product sales with integrated Facebook Pixel tracking and advanced analytics. The page features modern design principles, A/B testing capabilities, and comprehensive conversion optimization tools.",
+            features: [
+                "Conversion-optimized design and layout",
+                "Facebook Pixel integration for tracking",
+                "A/B testing capabilities",
+                "Lead capture forms with validation",
+                "SEO optimization for search visibility",
+                "Mobile-first responsive design",
+                "Performance optimization for fast loading",
+                "Analytics dashboard for insights"
+            ],
+            techStack: ["React", "Next.js", "Facebook Pixel", "Google Analytics", "Tailwind CSS", "Vercel"],
+            technicalDetails: "Built with Next.js for optimal performance and SEO capabilities. Facebook Pixel integration provides detailed conversion tracking and audience insights. The page implements advanced optimization techniques including lazy loading, image optimization, and critical CSS inlining for maximum performance.",
+            challenges: "The primary challenge was balancing visual appeal with conversion optimization while maintaining fast loading speeds. This was achieved through careful performance optimization and strategic placement of conversion elements. Another challenge was implementing comprehensive tracking without affecting page performance.",
+            codeLines: "3K+",
+            developmentTime: "2",
+            teamSize: "1",
+            clientRating: "4.8"
+        },
+        6: {
+            title: "Real Estate Platform",
+            date: "2024",
+            duration: "6 months",
+            overview: "A comprehensive real estate platform featuring property listings, advanced search capabilities, virtual tours, and integrated mapping. The platform serves both property seekers and real estate professionals with powerful tools for property management and client interaction.",
+            features: [
+                "Advanced property search and filtering",
+                "Interactive maps with property locations",
+                "Virtual tour integration",
+                "Property comparison tools",
+                "Agent and agency profiles",
+                "Lead management system",
+                "Mortgage calculator integration",
+                "Mobile app for on-the-go access"
+            ],
+            techStack: ["React", "Express.js", "MongoDB", "Google Maps API", "Socket.io", "AWS S3"],
+            technicalDetails: "The platform uses React for the frontend with Express.js powering the backend API. MongoDB provides flexible data storage for property information and user data. Real-time features like chat and notifications are implemented using Socket.io, while AWS S3 handles image and document storage.",
+            challenges: "The main challenge was handling large amounts of property data while maintaining fast search performance. This was solved by implementing efficient database indexing and search optimization techniques. Another challenge was integrating multiple third-party services for maps, virtual tours, and mortgage calculations while maintaining system reliability.",
+            codeLines: "15K+",
+            developmentTime: "6",
+            teamSize: "1",
+            clientRating: "4.9"
+        }
+    };
+
+    // Get project ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectId = urlParams.get('id') || '1';
+    const project = projects[projectId];
+
+    if (project) {
+        // Update page content
+        document.getElementById('projectTitle').textContent = project.title;
+        document.getElementById('projectDate').textContent = project.date;
+        document.getElementById('projectDuration').textContent = project.duration;
+        document.getElementById('projectOverview').textContent = project.overview;
+        document.getElementById('technicalDetails').textContent = project.technicalDetails;
+        document.getElementById('challengesSolutions').textContent = project.challenges;
+        document.getElementById('codeLines').textContent = project.codeLines;
+        document.getElementById('developmentTime').textContent = project.developmentTime;
+        document.getElementById('teamSize').textContent = project.teamSize;
+        document.getElementById('clientRating').textContent = project.clientRating;
+
+        // Update features list
+        const featuresList = document.getElementById('projectFeatures');
+        featuresList.innerHTML = '';
+        project.features.forEach(feature => {
+            const li = document.createElement('li');
+            li.textContent = feature;
+            featuresList.appendChild(li);
+        });
+
+        // Update tech stack
+        const techStack = document.getElementById('techStack');
+        techStack.innerHTML = '';
+        project.techStack.forEach(tech => {
+            const span = document.createElement('span');
+            span.className = 'tech-tag';
+            span.textContent = tech;
+            techStack.appendChild(span);
+        });
+
+        // Update project images if available
+        if (project.projectImages) {
+            const imageContainer = document.getElementById("projectImages");
+            imageContainer.innerHTML = ''; // clear first
+            project.projectImages.forEach(image => {
+                const wrapper = document.createElement("div");
+                wrapper.className = "project-image";
+                wrapper.innerHTML = `
+                    <img src="${image.src}" alt="${image.alt}">
+                    <div class="image-caption">${image.caption}</div>
+                `;
+                imageContainer.appendChild(wrapper);
+            });
+        }
+
+        // Update page title
+        document.title = `${project.title} - Mohamed Hedi Trifa`;
+
+      
+        const liveDemoBtn = document.getElementById("liveDemo");
+        if (project.urlDemo) {
+            liveDemoBtn.href = project.urlDemo;
+            liveDemoBtn.style.display = "inline-block";
+        } else {
+            liveDemoBtn.style.display = "none";
+        }
+
+        const consultWebsite = document.getElementById("consultWebsite");
+        if (project.urlWebsite) {
+            consultWebsite.href = project.urlWebsite;
+            consultWebsite.style.display = "inline-block";
+        } else {
+            consultWebsite.style.display = "none";
+        }
+
+    }
+
+        
+</script>
+
+    </body>
+</html>
